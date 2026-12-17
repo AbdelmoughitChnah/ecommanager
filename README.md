@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# EcomManager
 
-## Getting Started
+An e-commerce management dashboard prototype built with Next.js and Supabase, exploring centralized store integrations and email workflows.
 
-First, run the development server:
+## Project highlights
+
+- Dashboard, user and administrative interfaces.
+- Authentication and session middleware backed by Supabase.
+- Integration screens and API routes for Shopify and Gmail.
+- Database migrations for integration-related records.
+
+## Technology stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Next.js 15, React 19, JavaScript, Tailwind CSS |
+| Backend | Next.js API routes |
+| Database and authentication | Supabase |
+| Integrations | Shopify, Google APIs, IMAP |
+| UI | Radix UI, Lucide |
+
+## Local development
+
+Prerequisites: Node.js 20+, npm and a development Supabase project.
+
+```bash
+git clone https://github.com/abdo-ch9/ecommanager.git
+cd ecommanager
+npm ci
+```
+
+Create `.env.local` using your own development Supabase project values:
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```
+
+Review the SQL migrations in [supabase/migrations](supabase/migrations) and apply them to a disposable development database as appropriate. External Shopify and email integrations require additional provider configuration; see [app/api](app/api). Use test accounts and least-privilege credentials.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. To check the production build locally, run `npm run build`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Repository structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+app/dashboard/        Dashboard interface
+app/admin-panel/      Administration interface
+app/user-panel/       User interface
+app/integration/      Integration screens
+app/gmail-inbox/      Email interface
+app/api/              Server endpoints and integration handlers
+supabase/migrations/  Database schema migrations
+utils/supabase.js     Supabase client
+middleware.js         Authentication/session middleware
+```
 
-## Learn More
+## Engineering roadmap
 
-To learn more about Next.js, take a look at the following resources:
+- Verify end-to-end authentication and integration flows.
+- Audit authorization, row-level security and diagnostic endpoints.
+- Add automated tests and continuous integration.
+- Document provider setup with current authentication methods and publish a synthetic-data demo.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Portfolio prototype. Third-party integrations, production readiness and build behavior have not been independently validated. Never commit API tokens, service-role keys or customer data.
